@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Besar Sebuah Perayaan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reset dan variabel CSS */
+        :root {
+            --primary-blue: #f148b1;
+            --secondary-blue: #f148b1;
+            --light-blue: #599be6;
+            --coral:  rgba(67, 79, 190, 0.795);
+            --sea-green: #45a4f3;
+            --sand: #867bec;
+            --dark-blue: #e2d3d3ec;
+            --text-color: #f0eeef;
+            --white: #e9c3ff;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        /* Login Screen */
+        #login-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary-blue), var(--dark-blue));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .login-container {
+            background-color: rgba(45, 51, 80, 0.788);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        
+        .login-container h1 {
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        .login-container p {
+            margin-bottom: 1.5rem;
+            color: var(--dark-blue);
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--secondary-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .login-btn {
+            background-color: var(--coral);
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+        }
+        
+        .login-btn:hover {
+            background-color: rgba(45, 51, 80, 0.788);
+        }
+        
+        /* Efek Bunga dan Balon (Welcome Celebration) */
+        #flower-balloon-effects {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            display: none;
+        }
+        
+        .celebration-flower {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .celebration-balloon {
+            position: absolute;
+            width: 60px;
+            height: 80px;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        
+        .balloon-string {
+            position: absolute;
+            width: 2px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.7);
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .petal-effect {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .flower-center {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background-color: #ffd700;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+        
+        /* Animasi untuk efek bunga dan balon */
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1);
+            }
+        }
+        
+        @keyframes floatUpSlow {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-150px) scale(1) rotate(180deg);
+            }
+        }
+        
+        @keyframes floatSide {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) translateX(0) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-200px) translateX(100px) scale(1);
+            }
+        }
+        
+        /* Header - PERUBAHAN DI SINI */
+        header {
+            background-color: var(--primary-blue);
+            color: rgb(32, 29, 30);
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 6px rgba(248, 247, 247, 0.1);
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem; /* Sedikit diperbesar */
+            margin-left: 10px;
+            font-family: 'Segoe UI', monospace;
+            font-weight: bold;
+        }
+        
+        .header-bottom {
+            text-align: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .welcome-message {
+            font-family: 'Segoe UI', monospace;
+            font-size: 1.2rem;
+            color: rgb(23, 23, 24);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-info span {
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        .logout-btn {
+            background-color: var(--coral);
+            color: rgb(23, 23, 24);
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Segoe UI', monospace;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: rgba(45, 51, 80, 0.788);
+            color: white;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', monospace;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            border-color: var(--coral);
+        }
+
+        .nav-item.active {
+            background: var(--coral);
+            color: rgb(23, 23, 24);
+        }
+        
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Section Styling */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header h2 {
+            font-family: 'Segoe UI', monospace;
+            font-size: 2.2rem;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-weight: bold;
+        }
+        
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Kenalan Section */
+        .kenalan-section {
+            margin-bottom: 3rem;
+            background-color: rgba(67, 79, 190, 0.795);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(230, 73, 204, 0.212);
+        }
+        
+        .kenalan-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .kenalan-card {
+            background: rgba(218, 216, 217, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .kenalan-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .kenalan-card h3 {
+            color: #f148b1;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+            font-family: 'Segoe UI', monospace;
+            font-weight: bold;
+        }
+        
+        .kenalan-card p {
+            color: #f8f8f8;
+            line-height: 1.6;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Puisi Section - PERUBAHAN UTAMA DI SINI */
+        .puisi-section {
+            margin-bottom: 3rem;
+        }
+        
+        /* Poem Cards Grid - DIUBAH MENJADI 2 KOLOM DI LAPTOP */
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr); /* 2 kolom tetap untuk laptop */
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Envelope Styling - DIPERBESAR */
+        .envelope-container {
+            text-align: center;
+            width: 100%;
+            padding: 15px 0;
+        }
+        
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 420px; /* Tinggi diperbesar */
+            background: linear-gradient(145deg, #5a6fd8, #4860c4);
+            border: 3px solid #ff6b9d;
+            border-radius: 16px;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+        }
+        
+        .envelope:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        
+        .triangle-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(145deg, #ff6b9d, #e4418f);
+            border-top-left-radius: 13px;
+            border-top-right-radius: 13px;
+            clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);
+            transform-origin: top;
+            transition: transform 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 2;
+        }
+        
+        .letter {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            font-size: 14px; /* Font size diperbesar */
+            line-height: 1.5;
+            border-radius: 12px;
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            overflow-y: auto;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            height: auto;
+            min-height: 320px; /* Minimum height diperbesar */
+            max-height: 380px; /* Maximum height diperbesar */
+            white-space: pre-line;
+        }
+        
+        .letter h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #e4418f;
+            margin-bottom: 10px;
+            font-size: 26px; /* Diperbesar */
+            text-align: center;
+        }
+        
+        .letter .poem-title {
+            font-size: 18px; /* Diperbesar */
+            font-weight: bold;
+            margin: 10px 0;
+            text-align: center;
+            color: #333;
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        .letter .poem-date {
+            color: #888;
+            font-size: 12px; /* Diperbesar */
+            text-align: center;
+            margin: 0 0 15px 0;
+            font-family: 'Segoe UI', monospace;
+            font-style: italic;
+        }
+        
+        .letter .poem-text {
+            white-space: pre-line;
+            text-align: left;
+            font-family: 'Georgia', serif;
+            font-size: 14px; /* Diperbesar */
+            line-height: 1.6;
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(to right, #fff, #f9f9f9);
+            border-left: 3px solid #ff6b9d;
+            border-radius: 5px;
+        }
+        
+        .letter .sender {
+            text-align: right; 
+            font-family: 'Dancing Script', cursive;
+            color: #e4418f;
+            font-size: 14px; /* Diperbesar */
+            font-weight: normal;
+            line-height: 1.2;
+            margin-top: 15px;
+        }
+        
+        .hint {
+            font-family: 'Dancing Script', cursive;
+            margin-top: 10px;
+            color: white;
+            font-weight: 500;
+            font-size: 16px;
+            animation: fadeHint 2s ease-in-out infinite alternate;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes fadeHint {
+            from { 
+                opacity: 0.7; 
+                transform: translateY(0);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(-5px);
+            }
+        }
+        
+        /* Flowers styling inside envelopes */
+        .flowers {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.7);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        
+        .flower {
+            width: 20px;
+            height: 14px;
+            animation: sway 4s ease-in-out infinite;
+            transform-origin: bottom center;
+        }
+        
+        .stem { 
+            position: absolute; 
+            bottom: 20; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 3px; 
+            height: 50px; 
+            background: linear-gradient(to top, #2d6a4f, #40916c); 
+            border-radius: 2px; 
+        }
+        
+        .leaf { 
+            position: absolute; 
+            width: 12px; 
+            height: 6px; 
+            background: linear-gradient(45deg, #40916c, #52b788); 
+            border-radius: 6px; 
+            z-index: -1;
+        }
+        
+        .leaf-left { 
+            bottom: 15px; 
+            left: -8px; 
+            transform: rotate(-25deg); 
+        }
+        
+        .leaf-right { 
+            bottom: 10px; 
+            right: -8px; 
+            transform: rotate(25deg); 
+        }
+        
+        .petal { 
+            position: absolute; 
+            bottom: 60px; 
+            left: 50%; 
+            width: 15px; 
+            height: 25px; 
+            background: linear-gradient(45deg, #ff4f79, #ff85a1); 
+            border-radius: 50% 50% 0 0; 
+            transform-origin: bottom center; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .petal1 { transform: translateX(-50%) rotate(0deg); }
+        .petal2 { transform: translateX(-50%) rotate(30deg); }
+        .petal3 { transform: translateX(-50%) rotate(60deg); }
+        .petal4 { transform: translateX(-50%) rotate(90deg); }
+        .petal5 { transform: translateX(-50%) rotate(120deg); }
+        .petal6 { transform: translateX(-50%) rotate(150deg); }
+        
+        @keyframes sway { 
+            0%, 100% { transform: rotate(-2deg); } 
+            50% { transform: rotate(2deg); } 
+        }
+        
+        /* States */
+        .envelope.open .triangle-flap {
+            transform: rotateX(180deg);
+        }
+        
+        .envelope.open .letter {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        
+        .envelope.open .flowers {
+            display: none;
+        }
+        
+        /* Pesan Section */
+        .pesan-section {
+            margin-bottom: 2rem;
+            background-color: rgba(67, 79, 190, 0.795);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(230, 73, 204, 0.212);
+        }
+        
+        .message-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--secondary-blue);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            resize: vertical;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+        }
+        
+        .submit-btn {
+            background-color: var(--coral);
+            color: rgb(19, 18, 18);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            margin-top: 1rem;
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        .submit-btn:hover {
+            background-color: rgba(45, 51, 80, 0.788);
+            color: var(--white);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-blue);
+            color: rgb(216, 54, 154);
+            text-align: center;
+            padding: 0.7rem;
+            margin-top: 2rem;
+            border-radius: 20px;
+            font-family: 'Segoe UI', monospace;
+        }
+        
+        /* Animasi umum */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .envelope-container {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        /* Responsif - PERUBAHAN DI SINI */
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .header-bottom {
+                margin-top: 0.5rem;
+                padding-top: 0.5rem;
+            }
+            
+            .welcome-message {
+                font-size: 1rem;
+            }
+            
+            .nav-menu {
+                gap: 1rem;
+            }
+            
+            .nav-item {
+                padding: 8px 16px;
+                font-size: 0.9rem;
+            }
+            
+            /* Untuk mobile: 1 kolom */
+            .poems-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .envelope {
+                height: 380px; /* Sedikit lebih kecil di mobile */
+            }
+            
+            .letter {
+                top: 10px;
+                left: 10px;
+                right: 10px;
+                bottom: 10px;
+                padding: 15px;
+                font-size: 13px;
+                min-height: 280px;
+                max-height: 340px;
+            }
+            
+            .letter h2 {
+                font-size: 22px;
+            }
+            
+            .letter .poem-title {
+                font-size: 16px;
+            }
+            
+            .letter .poem-date {
+                font-size: 11px;
+            }
+            
+            .letter .poem-text {
+                font-size: 13px;
+                padding: 12px;
+            }
+            
+            .letter .sender {
+                font-size: 12px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .kenalan-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Tablet landscape (768px - 1024px) */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .poems-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+                max-width: 800px;
+            }
+            
+            .envelope {
+                height: 400px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            
+            .envelope {
+                height: 350px;
+            }
+            
+            .triangle-flap {
+                height: 100px;
+            }
+            
+            .letter {
+                top: 8px;
+                padding: 10px;
+                min-height: 260px;
+                max-height: 320px;
+            }
+            
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+            
+            .kenalan-section,
+            .pesan-section {
+                padding: 1.5rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .welcome-message {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="login-screen">
+        <div class="login-container">
+            <h1>Halo Sayang!</h1>
+            <p>Ayo kita mulai penjelajahan</p>
+            <form id="login-form" class="login-form">
+                <input type="text" id="username" placeholder="Nama pacar aku" required>
+                <button type="submit" class="login-btn">Masuk</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Efek Bunga dan Balon (akan ditampilkan setelah login) -->
+    <div id="flower-balloon-effects"></div>
+
+    <!-- Website Content (akan ditampilkan setelah login) -->
+    <div id="website-content" style="display: none;">
+        <header>
+            <!-- Bagian atas header: Logo dan Logout -->
+            <div class="header-top">
+                <div class="logo">
+                    <h1>⩇⩇:⩇⩇⩇⩇:⩇⩇</h1>
+                </div>
+                <div class="user-info">
+                    <button id="logout-btn" class="logout-btn">Keluar</button>
+                </div>
+            </div>
+            
+            <!-- Bagian bawah header: Welcome message dan navigation -->
+            <div class="header-bottom">
+                <div class="welcome-message" id="welcome-user">
+                    <!-- Pesan welcome akan dimasukkan melalui JavaScript -->
+                </div>
+                
+                <!-- Navigation Menu -->
+                <nav class="nav-menu">
+                    <div class="nav-item active" data-target="kenalan">Aku</div>
+                    <div class="nav-item" data-target="puisi">Tulisan</div>
+                    <div class="nav-item" data-target="pesan">Pesan</div>
+                </nav>
+            </div>
+        </header>
+
+        <main>
+            <!-- Section Kenalan -->
+            <section id="kenalan" class="section kenalan-section active">
+                <div class="section-header">
+                    <h2>Kenalin ini aku!</h2>
+                </div>
+                
+                <div class="kenalan-content">
+                    <div class="kenalan-card">
+                        <h3>Aku adalah penulisnya</h3>
+                        <p>Nama penaku adalah xe, dan aku pacar kamu</p>
+                    </div>
+                    <div class="kenalan-card">
+                        <h3>Aku</h3>
+                        <p>Si kelahiran 2004 sama seperti kamu. Aku lahir sebelum kamu, kamu lahir sesudah aku, dan bulan kita deketan.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section Puisi -->
+            <section id="puisi" class="section puisi-section">
+                <div class="section-header">
+                    <p>Perayaan special untuk kamu</p>
+                </div>
+
+                <div class="poems-grid" id="poems-container">
+                    <!-- Kartu puisi akan dimasukkan melalui JavaScript -->
+                </div>
+            </section>
+
+            <!-- Section Pesan -->
+            <section id="pesan" class="section pesan-section">
+                <div class="section-header">
+                    <h2>Pesan</h2>
+                    <p>Silahkan tinggalkan pesan untukku!</p>
+                </div>
+                
+                <form class="message-form" id="message-form">
+                    <div class="form-group">
+                        <label for="name">Nama:</label>
+                        <input type="text" id="name" name="name" placeholder="Siapa nama mbanya?" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Pesan:</label>
+                        <textarea id="message" name="message" placeholder="Tulis pesannya di sini" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Kirim</button>
+                </form>
+            </section>
+        </main>
+
+        <footer>
+            <p>© Desember 2025 - untuk pacar aku</p>
+        </footer>
+    </div>
+
+    <script>
+        // Data puisi
+        const poems = [
+            {
+                id: 1,
+                title: "Hilangnya Sebuah Perayaan",
+                fullText: `Pada hari terlahirnya manusia di bumi subur
+Tangis kencang sang bayi dan tangis haru para penunggu, bersatu menjadi gemar lahirnya penghuni yang baru
+Bumi juga memberi selamat
+"Semoga menjadi manusia yang berbahagia", ucapnya
+
+Kata sambutan kian bertalun dalam ruangan
+Lalu apa hakmu manusia?
+Menafsirkan sendiri kelahiranmu yang ditunggu semesta
+Yang menciptakanmu lebih tau rupamu dari pada penghuni dunia
+Lantas menurutmu tak elok kah dirimu hidup?
+
+Maka dari itu, rayakanlah dirimu
+Karena semesta juga ikut andil dalam kelahiranmu
+Kepada mereka yang menunggu, mari rayakan kemenangan untukmu
+Yang terhangat dan penuh cinta, selamat dirayakan.`,
+                image: "ִֶָ. ..𓂃 ࣪ ִֶָ🪽་༘࿐",
+                date: "30 November 2025"
+            },
+            {
+                id: 2,
+                title: "You deserve all happiness, and love today",
+                fullText: `Hidup tak kekal, aku harap kamu kekal bersama nadiku.
+Selamat bertambah usia, terima kasih untuk kasih sayang yang sudah terlimpahkan pada diri kamu hingga di usia ini.
+Aku ingin selalu hadir dalam hidup kamu, dengan berbagai wujud yang dapat menemani kamu.
+Dalam usia ini, tetep cintai diri sendiri ya sampai di titik akhir.
+Selamat telah menjadi seseorang yang kuat, keren, dan sedikit jamet wle.
+Selamat tahun baru juga. 
+Semoga doa dan harapan yang belum dikabulkan di tahun ini, dapat terkabul di tahun depan.
+Sampai ketemu di salah satu doa yang berbentuk aku.
+
+Yang mencoba untuk selalu hadir, peluk sayang untuk kamu`,
+                image: "𝓘 𝓵𝓸𝓿𝓮 𝔂𝓸𝓾 !",
+                date: "26 Desember 2025"
+            },
+            {
+                id: 3,
+                title: "⋆✰⩇⩇: ⩇⩇✰⋆",
+                fullText: `Happy birthday my love!
+                Semoga hal terindah dan terbaik selalu terjadi di hidup kamu ya.`,
+                image: "💐",
+                date: "27 Desember 2025"
+            },
+            {
+                id: 4,
+                title: "♥︎",
+                fullText: `𝑯𝒂𝒑𝒑𝒚 𝒃𝒊𝒓𝒕𝒉𝒅𝒂𝒚`,
+                image: "🫀❤️‍🩹<𝟑",
+                date: "27 Desember 2025"
+            }
+        ];
+
+        // DOM Elements
+        const loginScreen = document.getElementById('login-screen');
+        const websiteContent = document.getElementById('website-content');
+        const loginForm = document.getElementById('login-form');
+        const welcomeUser = document.getElementById('welcome-user');
+        const logoutBtn = document.getElementById('logout-btn');
+        const poemsContainer = document.getElementById('poems-container');
+        const messageForm = document.getElementById('message-form');
+        const navItems = document.querySelectorAll('.nav-item');
+        const sections = document.querySelectorAll('.section');
+        const effectsContainer = document.getElementById('flower-balloon-effects');
+
+        // Event Listeners
+        loginForm.addEventListener('submit', handleLogin);
+        logoutBtn.addEventListener('click', handleLogout);
+        messageForm.addEventListener('submit', handleMessageSubmit);
+
+        // Navigation functionality
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.getAttribute('data-target');
+                
+                // Update active nav item
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show target section
+                sections.forEach(section => {
+                    section.classList.remove('active');
+                    if (section.id === target) {
+                        section.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Fungsi untuk menangani login
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value.trim();
+            
+            if (username) {
+                // Simpan username di localStorage
+                localStorage.setItem('poetryUsername', username);
+                
+                // Tampilkan konten website
+                showWebsiteContent(username);
+            }
+        }
+
+        // Fungsi untuk menampilkan konten website
+        function showWebsiteContent(username) {
+            loginScreen.style.display = 'none';
+            websiteContent.style.display = 'block';
+            
+            // Tampilkan pesan welcome di bawah logo
+            welcomeUser.innerHTML = `🌹 welcome my love, <span style="color: var(--coral); font-weight: bold;">${username}</span> 🌹`;
+            
+            // Tampilkan efek bunga dan balon
+            createCelebrationEffects();
+            
+            // Render kartu puisi
+            renderPoemCards();
+        }
+
+        // Fungsi untuk membuat efek bunga dan balon
+        function createCelebrationEffects() {
+            effectsContainer.style.display = 'block';
+            
+            // Warna-warna untuk bunga dan balon
+            const flowerColors = ['#ff6b9d', '#ff8e53', '#5a67d8', '#38b2ac', '#ffd700', '#9f7aea'];
+            const balloonColors = ['#ff6b9d', '#5a67d8', '#38b2ac', '#ff8e53', '#9f7aea', '#ed64a6'];
+            
+            // Buat 20 bunga
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const flower = document.createElement('div');
+                    flower.className = 'celebration-flower';
+                    
+                    // Posisi acak di bagian bawah layar
+                    const x = Math.random() * window.innerWidth;
+                    flower.style.left = `${x}px`;
+                    flower.style.bottom = '0';
+                    
+                    // Pilih warna acak
+                    const color = flowerColors[Math.floor(Math.random() * flowerColors.length)];
+                    
+                    // Buat kelopak bunga
+                    for (let j = 0; j < 6; j++) {
+                        const petal = document.createElement('div');
+                        petal.className = 'petal-effect';
+                        petal.style.backgroundColor = color;
+                        petal.style.transform = `rotate(${j * 60}deg) translateX(15px)`;
+                        petal.style.opacity = '0.8';
+                        flower.appendChild(petal);
+                    }
+                    
+                    // Buat pusat bunga
+                    const center = document.createElement('div');
+                    center.className = 'flower-center';
+                    flower.appendChild(center);
+                    
+                    // Tambahkan ke container
+                    effectsContainer.appendChild(flower);
+                    
+                    // Animasi
+                    const animationType = i % 3;
+                    if (animationType === 0) {
+                        flower.style.animation = `floatUp ${2 + Math.random() * 2}s ease-out forwards`;
+                    } else if (animationType === 1) {
+                        flower.style.animation = `floatUpSlow ${3 + Math.random() * 2}s ease-in-out forwards`;
+                    } else {
+                        flower.style.animation = `floatSide ${2.5 + Math.random() * 1.5}s ease-in-out forwards`;
+                    }
+                    
+                    // Hapus bunga setelah animasi selesai
+                    setTimeout(() => {
+                        if (flower.parentNode) {
+                            flower.remove();
+                        }
+                    }, 5000);
+                    
+                }, i * 150); // Delay antar bunga
+            }
+            
+            // Buat 15 balon
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const balloon = document.createElement('div');
+                    balloon.className = 'celebration-balloon';
+                    
+                    // Posisi acak di bagian bawah layar
+                    const x = Math.random() * window.innerWidth;
+                    balloon.style.left = `${x}px`;
+                    balloon.style.bottom = '0';
+                    
+                    // Pilih warna acak
+                    const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+                    balloon.style.backgroundColor = color;
+                    balloon.style.background = `radial-gradient(circle at 30% 30%, ${color}, ${darkenColor(color, 20)})`;
+                    balloon.style.boxShadow = `inset -5px -5px 10px rgba(0, 0, 0, 0.2)`;
+                    
+                    // Tambahkan tali balon
+                    const string = document.createElement('div');
+                    string.className = 'balloon-string';
+                    balloon.appendChild(string);
+                    
+                    // Tambahkan ke container
+                    effectsContainer.appendChild(balloon);
+                    
+                    // Animasi dengan variasi
+                    const animationDuration = 3 + Math.random() * 2;
+                    const animationDelay = Math.random() * 0.5;
+                    
+                    if (i % 2 === 0) {
+                        balloon.style.animation = `floatUp ${animationDuration}s ease-out ${animationDelay}s forwards`;
+                    } else {
+                        balloon.style.animation = `floatSide ${animationDuration}s ease-in-out ${animationDelay}s forwards`;
+                    }
+                    
+                    // Atur ukuran acak
+                    const size = 40 + Math.random() * 40;
+                    balloon.style.width = `${size}px`;
+                    balloon.style.height = `${size * 1.3}px`;
+                    
+                    // Hapus balon setelah animasi selesai
+                    setTimeout(() => {
+                        if (balloon.parentNode) {
+                            balloon.remove();
+                        }
+                    }, 6000);
+                    
+                }, i * 200); // Delay antar balon
+            }
+            
+            // Sembunyikan container setelah semua animasi selesai
+            setTimeout(() => {
+                effectsContainer.style.display = 'none';
+                effectsContainer.innerHTML = '';
+            }, 8000);
+        }
+
+        // Fungsi untuk menggelapkan warna
+        function darkenColor(color, percent) {
+            return color;
+        }
+
+        // Fungsi untuk menangani logout
+        function handleLogout() {
+            localStorage.removeItem('poetryUsername');
+            websiteContent.style.display = 'none';
+            loginScreen.style.display = 'flex';
+            document.getElementById('username').value = '';
+        }
+
+        // Fungsi untuk menangani pengiriman pesan
+        function handleMessageSubmit(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+            
+            // Simpan data pesan
+            const messageData = {
+                name: name,
+                message: message,
+                timestamp: new Date().toLocaleString()
+            };
+            
+            // Simpan ke localStorage
+            const savedMessages = JSON.parse(localStorage.getItem('poetryMessages') || '[]');
+            savedMessages.push(messageData);
+            localStorage.setItem('poetryMessages', JSON.stringify(savedMessages));
+            
+            // Tampilkan pesan sukses
+            alert('I Love U!');
+            
+            // Reset form
+            messageForm.reset();
+        }
+
+        // Fungsi untuk merender kartu puisi dalam bentuk amplop
+        function renderPoemCards() {
+            poemsContainer.innerHTML = '';
+            
+            poems.forEach(poem => {
+                const envelopeContainer = document.createElement('div');
+                envelopeContainer.className = 'envelope-container';
+                
+                envelopeContainer.innerHTML = `
+                    <div class="envelope">
+                        <div class="triangle-flap"></div>
+                        
+                        <div class="flowers">
+                            <div class="flower" style="animation-delay: 0s;">
+                                <div class="stem"></div>
+                                <div class="leaf leaf-left"></div>
+                                <div class="leaf leaf-right"></div>
+                                <div class="petal petal1"></div>
+                                <div class="petal petal2"></div>
+                                <div class="petal petal3"></div>
+                                <div class="petal petal4"></div>
+                                <div class="petal petal5"></div>
+                                <div class="petal petal6"></div>
+                            </div>
+                            <div class="flower" style="animation-delay: 0.2s;">
+                                <div class="stem"></div>
+                                <div class="leaf leaf-left"></div>
+                                <div class="leaf leaf-right"></div>
+                                <div class="petal petal1"></div>
+                                <div class="petal petal2"></div>
+                                <div class="petal petal3"></div>
+                                <div class="petal petal4"></div>
+                                <div class="petal petal5"></div>
+                                <div class="petal petal6"></div>
+                            </div>
+                            <div class="flower" style="animation-delay: 0.4s;">
+                                <div class="stem"></div>
+                                <div class="leaf leaf-left"></div>
+                                <div class="leaf leaf-right"></div>
+                                <div class="petal petal1"></div>
+                                <div class="petal petal2"></div>
+                                <div class="petal petal3"></div>
+                                <div class="petal petal4"></div>
+                                <div class="petal petal5"></div>
+                                <div class="petal petal6"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="letter">
+                            <h2>${poem.image}</h2>
+                            <div class="poem-title">${poem.title}</div>
+                            ${poem.date ? `<div class="poem-date">📅 ${poem.date}</div>` : ''}
+                            <div class="poem-text">${poem.fullText}</div>
+                            <p class="sender">-xe</p>
+                        </div>
+                    </div>
+                    <p class="hint">klik aku sayang! 💌</p>
+                `;
+                
+                // Tambahkan event listener untuk amplop
+                const envelope = envelopeContainer.querySelector('.envelope');
+                envelope.addEventListener('click', toggleEnvelope);
+                envelope.addEventListener('touchstart', toggleEnvelope);
+                
+                poemsContainer.appendChild(envelopeContainer);
+            });
+        }
+
+        // Fungsi untuk membuka/menutup amplop
+        function toggleEnvelope(e) {
+            if (e.type === 'touchstart') {
+                e.preventDefault();
+            }
+            this.classList.toggle('open');
+        }
+
+        // Cek apakah pengguna sudah login saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUsername = localStorage.getItem('poetryUsername');
+            
+            if (savedUsername) {
+                showWebsiteContent(savedUsername);
+            }
+        });
+    </script>
+</body>
+</html>
